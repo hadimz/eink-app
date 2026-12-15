@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.einkdash.ha">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Only used by "Load token from file" in Settings. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- Front light button: sets the system brightness (0 = off, or the "low" level). -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- Sleep picture: wake once a minute to refresh it while the screen is off (and, if chosen,
+         turn the screen on for a moment, light off, so the firmware draws it). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Sleep picture updates: keep Wi-Fi on while asleep (Wi-Fi lock) and reconnect it if it dropped. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".DashboardActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:theme="@style/DashboardTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Enabled from Settings ("Use as home screen") so the tablet boots straight into the dashboard. -->
+        <activity-alias
+            android:name=".HomeAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".DashboardActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Exported so the URL and token can be pre-filled over adb (the user still has to press Save). -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/settings"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <receiver
+            android:name=".SleepAlarm"
+            android:exported="false" />
+
+        <!-- Device admin, only to turn the screen off again after the once-a-minute redraw. -->
+        <receiver
+            android:name=".SleepAdmin"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The in-app app drawer: a page after the last dashboard, with the apps chosen in Settings. -->
+        <activity
+            android:name=".AppDrawerActivity"
+            android:exported="false"
+            android:label="Apps"
+            android:theme="@style/DashboardTheme" />
+
+        <activity
+            android:name=".AppPickerActivity"
+            android:exported="false"
+            android:label="Apps in the drawer" />
+
+        <activity
+            android:name=".EntityPickerActivity"
+            android:exported="false"
+            android:label="@string/choose_entities"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+    </application>
+</manifest>

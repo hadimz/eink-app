@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">E-Ink HA</string>
+    <string name="settings">Settings</string>
+    <string name="refresh">Refresh</string>
+    <string name="choose_entities">Choose entities</string>
+    <string name="prev">&lt; Prev</string>
+    <string name="next">Next &gt;</string>
+    <string name="empty_text">Nothing to show yet.\n\nOpen Settings, connect to Home Assistant and choose the entities to display.</string>
+</resources>
